@@ -3,6 +3,14 @@
 Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sous iOS 9.3.5**
 (Safari 9). On peut l'installer sur l'écran d'accueil pour qu'il se lance comme une app.
 
+## Liens
+
+| Page | Adresse |
+|---|---|
+| 📷 **Scanner** (l'application) | https://quentinperou.github.io/ipad-qrcode/ |
+| 🩺 Diagnostic de l'appareil (certificat, fonctions, caméra) | https://quentinperou.github.io/ipad-qrcode/test.html |
+| ✅ Autotest du décodeur (vitesse réelle sur l'appareil) | https://quentinperou.github.io/ipad-qrcode/tests/ |
+
 ## Fonctionnement
 
 - **Scan par photo** : Safari 9 ne donne pas accès au flux vidéo de la caméra (`getUserMedia` n'arrive
