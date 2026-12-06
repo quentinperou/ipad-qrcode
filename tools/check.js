@@ -36,6 +36,15 @@ for (const f of ['index.html', 'test.html', 'tests/index.html']) {
   }
 }
 
+// Pas d'emoji ni de symboles graphiques : les iPad 1 et 2 (iOS 5/9) ne les affichent pas tous.
+const SYMBOLS = /[←-⯿✀-➿️＀-￯]|[\u{1F000}-\u{1FFFF}]/u;
+for (const f of ['index.html', 'test.html', 'tests/index.html', 'css/app.css', 'js/app.js', 'js/decoder.js', 'js/polyfills.js']) {
+  const lines = fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n');
+  const bad = lines.map((l, i) => (SYMBOLS.test(l) ? i + 1 : 0)).filter(Boolean);
+  if (bad.length) { ok = false; console.log('EMOJI    ', f, 'lignes', bad.join(', ')); }
+  else console.log('SANS EMOJI', f);
+}
+
 // ---------- PNG ----------
 const crcTable = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };

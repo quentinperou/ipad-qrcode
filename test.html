@@ -21,11 +21,11 @@
 </style>
 </head>
 <body>
-<div class="nav"><a href="./">📷 Retour au scanner</a><a href="tests/">✅ Autotest du décodeur</a></div>
+<div class="nav"><a href="./">Retour au scanner</a><a href="tests/">Autotest du décodeur</a></div>
 <h1>Diagnostic iPad</h1>
-<div class="big">Hébergeur : <b id="host"></b><br><span class="ok">✔ Certificat HTTPS accepté</span> (sinon cette page ne s'afficherait pas)</div>
+<div class="big">Hébergeur : <b id="host"></b><br><span class="ok">OK : certificat HTTPS accepté</span> (sinon cette page ne s'afficherait pas)</div>
 <table id="t"></table>
-<div class="btn">📷 Tester l'appareil photo<input id="file" type="file" accept="image/*" capture="camera"></div>
+<div class="btn">Tester l'appareil photo<input id="file" type="file" accept="image/*" capture="camera"></div>
 <div id="photo"></div>
 <p><code id="ua"></code></p>
 <script>
@@ -57,7 +57,7 @@
     var U = window.URL || window.webkitURL;
     var img = new Image();
     img.onload = function () {
-      out.innerHTML = '<span class="ok">✔ Photo reçue</span> : ' + img.width + ' × ' + img.height + ' px, ' + Math.round(f.size / 1024) + ' Ko';
+      out.innerHTML = '<span class="ok">OK : photo reçue</span> : ' + img.width + ' × ' + img.height + ' px, ' + Math.round(f.size / 1024) + ' Ko';
     };
     img.onerror = function () { out.innerHTML = '<span class="ko">Photo reçue mais illisible</span>'; };
     img.src = U.createObjectURL(f);

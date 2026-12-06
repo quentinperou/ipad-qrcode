@@ -20,6 +20,11 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   Correctif : icônes **intégrées en data URI** dans `index.html` (apple-touch-icon 76/120/152/180, plus precomposed),
   entre les marqueurs `ICONS:START/END`, régénérées par `node tools/make-icons.js`.
   **Confirmé par l'utilisateur sur l'iPad (2026-12-06) : l'icône s'affiche.** Ne pas revenir aux icônes en fichiers.
+- **Pas d'emoji ni de symboles graphiques** (✅ 🩺 📷 ✔ ＋ ⚠…) dans le site : ils s'affichent mal sur les iPad 1 et 2
+  (demande de l'utilisateur, 2026-12-06). Utiliser du texte simple, ou du SVG inline pour une icône.
+  `tools/check.js` échoue s'il trouve un emoji dans les fichiers du site.
+- L'utilisateur a aussi un **iPad 1** (iOS 5.1.1 max). Il n'a **pas de caméra**, et iOS 5 ne permet pas l'envoi de fichiers dans Safari :
+  le scan y est impossible. Le site doit juste s'y afficher correctement.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).

@@ -9,7 +9,7 @@
  *  - Enfin, la recherche d'un QR inversé (clair sur fond sombre), plus rare et deux fois plus coûteuse.
  * Mesures sur PC (photos simulées) : ~90 ms si trouvé du premier coup, ~1,2 s si aucun QR.
  *
- * ⚠ jsQR 1.4.0 plante avec inversionAttempts "onlyInvert" : on utilise "invertFirst".
+ * ATTENTION : jsQR 1.4.0 plante avec inversionAttempts "onlyInvert" : on utilise "invertFirst".
  * Les essais sont espacés par setTimeout pour que l'écran puisse se rafraîchir.
  */
 (function (global) {
