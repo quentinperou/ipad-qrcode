@@ -1,0 +1,213 @@
+/* Scan QR : styles compatibles Safari 9 (pas de grid, pas de variables CSS, pas de gap). */
+
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.hidden { display: none !important; }
+
+.topbar {
+  background: #1c1c1e;
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px;
+}
+/* En mode app, laisser la place à la barre d'état d'iOS. */
+.standalone .topbar { padding-top: 30px; }
+.topbar h1 { margin: 0; font-size: 22px; font-weight: 600; }
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- Bouton de scan ---------- */
+
+.scan-btn {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: #007aff;
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 20px;
+  text-align: center;
+  -webkit-box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+}
+.scan-btn:active { background: #0062cc; }
+.scan-icon { display: block; margin-bottom: 10px; }
+.scan-label { display: block; font-size: 26px; font-weight: 600; }
+
+/* Le vrai champ fichier couvre tout le bouton, de façon invisible. */
+.scan-btn input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 200px; /* agrandit la zone tactile sur les vieux WebKit */
+  cursor: pointer;
+}
+
+.tip {
+  color: #636366;
+  font-size: 15px;
+  text-align: center;
+  margin: 12px 8px 20px;
+  line-height: 1.4;
+}
+
+/* ---------- Statut ---------- */
+
+.status {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.status-busy { background: #e5f0ff; color: #003a80; }
+.status-error { background: #fdecea; color: #a1140c; }
+.status-info { background: #fff; }
+.status .spinner { display: none; }
+.status-busy .spinner {
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  border: 3px solid #9cc3ff;
+  border-top-color: #007aff;
+  border-radius: 50%;
+  -webkit-animation: spin 0.8s linear infinite;
+  animation: spin 0.8s linear infinite;
+}
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Cartes ---------- */
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8e8e93;
+}
+
+.result-text {
+  font-size: 20px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.result-extra p { margin: 8px 0 0; color: #3a3a3c; }
+.result-actions { margin-top: 14px; }
+
+.preview {
+  display: block;
+  max-width: 220px;
+  max-height: 220px;
+  margin: 0 auto 16px;
+  border-radius: 10px;
+  opacity: 0.85;
+}
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 16px;
+  font-size: 18px;
+  font-family: inherit;
+  text-align: center;
+  text-decoration: none;
+  -webkit-appearance: none;
+}
+.btn-primary { background: #007aff; color: #fff; }
+.btn-primary:active { background: #0062cc; }
+.btn-secondary { background: #fff; color: #007aff; border: 1px solid #c7c7cc; margin-top: 8px; }
+.btn-link { background: transparent; color: #ff3b30; font-size: 15px; padding: 10px; margin-top: 6px; }
+
+/* ---------- Historique ---------- */
+
+.history-list { list-style: none; margin: 0; padding: 0; }
+.history-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e5ea;
+  cursor: pointer;
+}
+.history-list li:last-child { border-bottom: 0; }
+.history-list li:active { background: #f2f2f7; }
+.history-date { display: block; font-size: 12px; color: #8e8e93; margin-bottom: 2px; }
+.history-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Guide d'installation ---------- */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 10;
+  padding: 90px 16px 16px;
+}
+.install-box {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+.install-box h2 { margin: 0 0 12px; font-size: 22px; }
+.install-box ol { padding-left: 22px; margin: 0 0 18px; }
+.install-box li { margin-bottom: 12px; line-height: 1.4; }
+.share-icon { vertical-align: -6px; margin: 0 2px; }
+
+/* Flèche vers le bouton Partager : en haut à droite sur iPad, en bas sur iPhone. */
+.arrow { position: absolute; }
+.overlay-ipad .arrow { top: 6px; right: 96px; }
+.overlay-iphone .arrow {
+  bottom: 8px;
+  left: 50%;
+  margin-left: -30px;
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+.overlay-iphone { padding-top: 40px; }
+.overlay-other .arrow { display: none; }
+
+.where-ipad, .where-iphone, .where-other { display: none; }
+.overlay-ipad .where-ipad { display: inline; }
+.overlay-iphone .where-iphone { display: inline; }
+.overlay-other .where-other { display: block; }

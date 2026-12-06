@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autotest Scan QR</title>
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f2f2f7; margin: 0; padding: 16px; color: #1c1c1e; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 4px 0 12px; color: #636366; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  td, th { border-bottom: 1px solid #e5e5ea; padding: 8px; font-size: 14px; text-align: left; vertical-align: middle; }
+  img { width: 60px; height: auto; display: block; }
+  .pass { color: #1a7f37; font-weight: bold; }
+  .fail { color: #c62828; font-weight: bold; }
+  #summary { font-size: 20px; font-weight: bold; margin: 12px 0; }
+  a { color: #007aff; }
+</style>
+<script>
+  // ?ancien=1 : supprime les méthodes de typed arrays absentes de Safari 9,
+  // pour vérifier sur un navigateur récent que polyfills.js fait bien son travail.
+  (function () {
+    if (!/[?&]ancien=1/.test(location.search)) { return; }
+    var TA = Object.getPrototypeOf(Uint8Array);
+    var statics = ['from', 'of'];
+    var methods = ['forEach', 'every', 'some', 'reduce', 'reduceRight', 'indexOf', 'lastIndexOf', 'join',
+      'find', 'findIndex', 'includes', 'fill', 'reverse', 'slice', 'map', 'filter', 'sort', 'at',
+      'findLast', 'findLastIndex', 'toSorted', 'toReversed', 'with', 'entries', 'keys', 'values', 'copyWithin'];
+    var i;
+    for (i = 0; i < statics.length; i++) { delete TA[statics[i]]; }
+    for (i = 0; i < methods.length; i++) { delete TA.prototype[methods[i]]; }
+    window.__simulatedOld = (typeof Uint8ClampedArray.from === 'undefined');
+  })();
+</script>
+<script src="../js/polyfills.js"></script>
+<script src="../js/jsQR.js"></script>
+<script src="../js/decoder.js"></script>
+</head>
+<body>
+<h1>Autotest du décodeur</h1>
+<p id="mode"></p>
+<div id="summary">Test en cours…</div>
+<table>
+  <thead><tr><th>Image</th><th>Cas</th><th>Résultat</th><th>Temps</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p><a href="?ancien=1">Simuler Safari 9 (navigateur récent)</a> · <a href="?">Mode normal</a> · <a href="../">Retour à l'app</a></p>
+<script>
+(function () {
+  var CASES = [
+    { name: 'url', text: 'https://example.com/bonjour?ipad=2' },
+    { name: 'wifi', text: 'WIFI:T:WPA;S:Livebox-Test;P:motdepasse\\;123;;' },
+    { name: 'texte-accents', text: 'Café crème à 2,50 € — merci !' },
+    { name: 'photo-difficile', text: 'https://exemple.fr/produit/12345' },
+    { name: 'photo-petit-qr', text: 'https://exemple.fr/petit' },
+    { name: 'inverse', text: 'QR inversé blanc sur noir' },
+    { name: 'sans-qr', text: null }
+  ];
+
+  var rows = document.getElementById('rows');
+  document.getElementById('mode').textContent =
+    (window.__simulatedOld ? 'Mode : Safari 9 simulé (méthodes modernes supprimées). ' : 'Mode : navigateur tel quel. ') +
+    'Navigateur : ' + navigator.userAgent;
+
+  var passed = 0;
+  var failed = 0;
+  var totalMs = 0;
+
+  function addRow(c, ok, detail, ms) {
+    var tr = document.createElement('tr');
+    var tdImg = document.createElement('td');
+    var im = document.createElement('img');
+    im.src = 'fixtures/' + c.name + '.png';
+    tdImg.appendChild(im);
+    var tdName = document.createElement('td');
+    tdName.textContent = c.name;
+    var tdRes = document.createElement('td');
+    tdRes.className = ok ? 'pass' : 'fail';
+    tdRes.textContent = (ok ? 'OK ' : 'ÉCHEC ') + detail;
+    var tdMs = document.createElement('td');
+    tdMs.textContent = ms + ' ms';
+    tr.appendChild(tdImg);
+    tr.appendChild(tdName);
+    tr.appendChild(tdRes);
+    tr.appendChild(tdMs);
+    rows.appendChild(tr);
+  }
+
+  function runCase(i) {
+    if (i >= CASES.length) {
+      var s = document.getElementById('summary');
+      s.className = failed ? 'fail' : 'pass';
+      s.textContent = (failed ? failed + ' échec(s), ' : 'Tout est OK : ') + passed + '/' + CASES.length +
+        ' réussis, ' + totalMs + ' ms au total';
+      window.__testResult = { passed: passed, failed: failed, totalMs: totalMs };
+      return;
+    }
+    var c = CASES[i];
+    var img = new Image();
+    img.onload = function () {
+      var t0 = new Date().getTime();
+      QRDecoder.decodeImage(img, function (err, res) {
+        var ms = new Date().getTime() - t0;
+        totalMs += ms;
+        var ok;
+        var detail;
+        if (err) {
+          ok = false;
+          detail = 'erreur : ' + err.message;
+        } else if (c.text === null) {
+          ok = !res;
+          detail = res ? 'QR inattendu : ' + res.text : 'aucun QR (attendu)';
+        } else {
+          ok = !!res && res.text === c.text;
+          detail = res ? res.text + ' (essai ' + res.pass + ', ' + res.size + ')' : 'non trouvé';
+        }
+        if (ok) { passed++; } else { failed++; }
+        addRow(c, ok, detail, ms);
+        runCase(i + 1);
+      });
+    };
+    img.onerror = function () {
+      failed++;
+      addRow(c, false, 'image introuvable', 0);
+      runCase(i + 1);
+    };
+    img.src = 'fixtures/' + c.name + '.png';
+  }
+
+  runCase(0);
+})();
+</script>
+</body>
+</html>

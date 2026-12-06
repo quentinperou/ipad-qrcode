@@ -1,0 +1,13 @@
+{
+  "name": "ipad-qrcode-tools",
+  "private": true,
+  "description": "Outils de développement (non déployés) : icônes et vérifications ES5 / décodage.",
+  "scripts": {
+    "check": "node check.js",
+    "icons": "node make-icons.js"
+  },
+  "devDependencies": {
+    "acorn": "8.14.0",
+    "qrcode": "1.5.4"
+  }
+}
