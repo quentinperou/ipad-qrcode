@@ -59,6 +59,7 @@
       'nav.scanner': 'Retour au scanner',
       'nav.diag': 'Diagnostic de l\'iPad',
       'nav.autotest': 'Autotest du décodeur',
+      'nav.repo': 'Code source sur GitHub',
       'lang.label': 'Langue',
 
       // Page de diagnostic (test.html)
@@ -144,6 +145,7 @@
       'nav.scanner': 'Back to the scanner',
       'nav.diag': 'iPad diagnostics',
       'nav.autotest': 'Decoder self-test',
+      'nav.repo': 'Source code on GitHub',
       'lang.label': 'Language',
 
       'diag.title': 'iPad diagnostics',

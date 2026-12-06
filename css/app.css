@@ -196,6 +196,14 @@ html, body {
 }
 .footer-links a:active { background: #d1d1d6; }
 
+/* Lien vers le dépôt, discret, sous les boutons. */
+.repo-link {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.repo-link a { color: #8e8e93; }
+
 /* ---------- Historique ---------- */
 
 .history-list { list-style: none; margin: 0; padding: 0; }
