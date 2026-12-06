@@ -18,8 +18,8 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
 - **Icône d'écran d'accueil** : avec des `apple-touch-icon` en fichiers (img/*.png), l'iPad affichait une **capture d'écran**
   à la place de l'icône (constaté le 2026-12-06, alors que les PNG étaient valides et servis en 200).
   Correctif : icônes **intégrées en data URI** dans `index.html` (apple-touch-icon 76/120/152/180, plus precomposed),
-  entre les marqueurs `ICONS:START/END`, régénérées par `node tools/make-icons.js`. À confirmer sur l'iPad.
-  Cause possible : la requête séparée qui télécharge l'icône échoue (certificat ?).
+  entre les marqueurs `ICONS:START/END`, régénérées par `node tools/make-icons.js`.
+  **Confirmé par l'utilisateur sur l'iPad (2026-12-06) : l'icône s'affiche.** Ne pas revenir aux icônes en fichiers.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).
