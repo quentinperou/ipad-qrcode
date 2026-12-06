@@ -1,36 +1,37 @@
 /*
  * Génère les icônes d'écran d'accueil (PNG) sans dépendance : node tools/make-icons.js
- * Dessin : fond bleu iOS, motif de QR code blanc (3 repères de coin + modules).
+ * Dessin : fond bleu iOS et, en blanc, le même pictogramme de scan que le bouton « Scanner » de index.html
+ * (4 coins de cadrage + 4 carrés, sur une grille de 24 unités, comme le viewBox 0 0 24 24 du SVG).
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const GRID = 25; // 21 modules (QR version 1) + 2 de marge de chaque côté
 const BG = [0, 122, 255];
 const FG = [255, 255, 255];
+const GLYPH_RATIO = 0.62; // part de la largeur de l'icône occupée par le pictogramme
+const SUPERSAMPLE = 4;    // 4x4 échantillons par pixel pour lisser les bords
 
-// Matrice 21x21 : repères de coin + motif fixe pseudo-aléatoire.
-function buildMatrix() {
-  const n = 21;
-  const m = [];
-  for (let y = 0; y < n; y++) m.push(new Array(n).fill(0));
-  function finder(ox, oy) {
-    for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
-      const edge = x === 0 || y === 0 || x === 6 || y === 6;
-      const core = x >= 2 && x <= 4 && y >= 2 && y <= 4;
-      m[oy + y][ox + x] = edge || core ? 1 : 0;
-    }
+// Rectangles [x1, y1, x2, y2] du SVG (path de .scan-icon dans index.html).
+const RECTS = [
+  // coin haut gauche
+  [2, 2, 8, 4], [2, 2, 4, 8],
+  // coin haut droit
+  [16, 2, 22, 4], [20, 2, 22, 8],
+  // coin bas gauche
+  [2, 20, 8, 22], [2, 16, 4, 22],
+  // coin bas droit
+  [16, 20, 22, 22], [20, 16, 22, 22],
+  // 4 carrés
+  [7, 7, 11, 11], [13, 7, 17, 11], [7, 13, 11, 17], [13, 13, 17, 17],
+];
+// Le dessin occupe x/y de 2 à 22 : son centre est 12, sa taille 20 unités.
+function inGlyph(u, v) {
+  for (const [x1, y1, x2, y2] of RECTS) {
+    if (u >= x1 && u < x2 && v >= y1 && v < y2) return true;
   }
-  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
-  let seed = 7;
-  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
-    if (!inFinder) m[y][x] = rnd() > 0.55 ? 1 : 0;
-  }
-  return m;
+  return false;
 }
 
 const crcTable = (() => {
@@ -74,15 +75,21 @@ function png(size, pixelAt) {
   ]);
 }
 
-const matrix = buildMatrix();
 const outDir = path.join(__dirname, '..', 'img');
 fs.mkdirSync(outDir, { recursive: true });
 for (const size of [76, 120, 152, 180]) {
+  const unit = (size * GLYPH_RATIO) / 20; // pixels par unité de la grille 24
   const buf = png(size, (x, y) => {
-    const gx = Math.floor((x * GRID) / size) - 2;
-    const gy = Math.floor((y * GRID) / size) - 2;
-    const on = gx >= 0 && gy >= 0 && gx < 21 && gy < 21 && matrix[gy][gx] === 1;
-    return on ? FG : BG;
+    let hits = 0;
+    for (let sy = 0; sy < SUPERSAMPLE; sy++) {
+      for (let sx = 0; sx < SUPERSAMPLE; sx++) {
+        const px = x + (sx + 0.5) / SUPERSAMPLE;
+        const py = y + (sy + 0.5) / SUPERSAMPLE;
+        if (inGlyph(12 + (px - size / 2) / unit, 12 + (py - size / 2) / unit)) hits++;
+      }
+    }
+    const a = hits / (SUPERSAMPLE * SUPERSAMPLE);
+    return BG.map((c, i) => Math.round(c + (FG[i] - c) * a));
   });
   fs.writeFileSync(path.join(outDir, `icon-${size}.png`), buf);
   console.log(`img/icon-${size}.png`, buf.length, 'octets');
