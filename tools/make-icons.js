@@ -87,3 +87,20 @@ for (const size of [76, 120, 152, 180]) {
   fs.writeFileSync(path.join(outDir, `icon-${size}.png`), buf);
   console.log(`img/icon-${size}.png`, buf.length, 'octets');
 }
+
+// Réinjecte les icônes en data URI dans index.html, entre <!-- ICONS:START --> et <!-- ICONS:END -->.
+// (iOS 9 télécharge l'icône par une requête séparée qui peut échouer : intégrée à la page, elle est toujours trouvée.)
+const indexPath = path.join(__dirname, '..', 'index.html');
+const html = fs.readFileSync(indexPath, 'utf8');
+const uri = (n) => 'data:image/png;base64,' + fs.readFileSync(path.join(outDir, `icon-${n}.png`)).toString('base64');
+const tags = [
+  '<!-- Icônes intégrées en data URI : iOS 9 télécharge l\'icône par une requête séparée qui peut échouer',
+  '     (il prend alors une capture d\'écran). Générées par tools/make-icons.js, ne pas éditer à la main. -->',
+  ...[76, 120, 152, 180].map((n) => `<link rel="apple-touch-icon" sizes="${n}x${n}" href="${uri(n)}">`),
+  ...[76, 152].map((n) => `<link rel="apple-touch-icon-precomposed" sizes="${n}x${n}" href="${uri(n)}">`),
+  `<link rel="apple-touch-icon-precomposed" href="${uri(152)}">`,
+];
+const re = /<!-- ICONS:START -->[\s\S]*?<!-- ICONS:END -->/;
+if (!re.test(html)) throw new Error('Marqueurs ICONS:START / ICONS:END absents de index.html');
+fs.writeFileSync(indexPath, html.replace(re, '<!-- ICONS:START -->\n' + tags.join('\n') + '\n<!-- ICONS:END -->'));
+console.log('index.html : icônes intégrées');
