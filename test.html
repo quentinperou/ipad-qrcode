@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Diagnostic iPad</title>
 <style>
   body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f2f2f7; color: #111; margin: 0; padding: 16px; }
@@ -31,6 +32,7 @@
 <div class="btn"><span data-i18n="diag.cameraTest">Tester l'appareil photo</span><input id="file" type="file" accept="image/*" capture="camera"></div>
 <div id="photo"></div>
 <p><code id="ua"></code></p>
+<script src="js/standalone.js?v=1"></script>
 <script src="js/i18n.js?v=1"></script>
 <script>
 (function () {

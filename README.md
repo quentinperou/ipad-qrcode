@@ -35,7 +35,7 @@ Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sou
 index.html          l'application
 test.html           diagnostic de l'appareil (certificat HTTPS, fonctions disponibles, caméra)
 tests/index.html    autotest du décodeur sur des images de test (à ouvrir aussi sur l'iPad)
-js/                 i18n.js, polyfills.js, jsQR.js, decoder.js, app.js
+js/                 standalone.js, i18n.js, polyfills.js, jsQR.js, decoder.js, app.js
 css/app.css
 img/                icônes d'écran d'accueil
 tools/              outils de dev : vérifications et génération des icônes

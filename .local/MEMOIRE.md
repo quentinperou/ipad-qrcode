@@ -31,6 +31,11 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   Dans le HTML : `data-i18n`, `data-i18n-html`, `data-i18n-alt`, `data-i18n-aria`. En JS : `I18N.t('cle', {var})`.
   **Le dépôt (README, mémoire, commentaires, commits) reste en français.**
   Confirmé sur l'iPad après la recréation du dépôt (2026-12-06).
+- **Mode app : liens internes** (2026-12-06). En plein écran (lancé depuis l'icône), iOS ouvre tout `<a href>` dans Safari,
+  même vers le même site : l'utilisateur sortait de l'app en allant au diagnostic ou à l'autotest.
+  `js/standalone.js`, inclus dans les 3 pages, intercepte en mode app les clics sur les liens internes et navigue via `location.href`.
+  Ne touche pas aux liens `target="_blank"` (« Ouvrir le lien » d'un QR doit ouvrir Safari), externes, `mailto:`, `#`.
+  test.html et tests/ ont aussi `apple-mobile-web-app-capable`. À confirmer sur l'iPad.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).
