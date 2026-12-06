@@ -18,48 +18,91 @@
   code { word-break: break-all; font-size: 12px; }
   .nav { margin-bottom: 12px; }
   .nav a { display: inline-block; margin: 0 8px 6px 0; padding: 8px 12px; border-radius: 8px; background: #e5e5ea; color: #1c1c1e; text-decoration: none; font-size: 15px; }
+  .nav .langs { float: right; }
+  .nav .lang-btn { margin: 0 0 6px 4px; background: #fff; border: 1px solid #c7c7cc; color: #636366; font-weight: bold; }
+  .nav .lang-on { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
 </style>
 </head>
 <body>
-<div class="nav"><a href="./">Retour au scanner</a><a href="tests/">Autotest du décodeur</a></div>
-<h1>Diagnostic iPad</h1>
-<div class="big">Hébergeur : <b id="host"></b><br><span class="ok">OK : certificat HTTPS accepté</span> (sinon cette page ne s'afficherait pas)</div>
+<div class="nav"><a href="./" data-i18n="nav.scanner">Retour au scanner</a><a href="tests/" data-i18n="nav.autotest">Autotest du décodeur</a><span class="langs"><a href="#" class="lang-btn" data-lang="fr">FR</a><a href="#" class="lang-btn" data-lang="en">EN</a></span></div>
+<h1 data-i18n="diag.title">Diagnostic iPad</h1>
+<div class="big"><span data-i18n="diag.host">Hébergeur :</span> <b id="host"></b><br><span class="ok" data-i18n="diag.httpsOk">OK : certificat HTTPS accepté</span> <span data-i18n="diag.httpsNote">(sinon cette page ne s'afficherait pas)</span></div>
 <table id="t"></table>
-<div class="btn">Tester l'appareil photo<input id="file" type="file" accept="image/*" capture="camera"></div>
+<div class="btn"><span data-i18n="diag.cameraTest">Tester l'appareil photo</span><input id="file" type="file" accept="image/*" capture="camera"></div>
 <div id="photo"></div>
 <p><code id="ua"></code></p>
+<script src="js/i18n.js?v=1"></script>
 <script>
 (function () {
+  var T = function (key, vars) { return window.I18N ? I18N.t(key, vars) : key; };
   var t = document.getElementById('t');
-  function row(name, ok, detail) {
-    var tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + name + '</td><td class="' + (ok ? 'ok' : 'ko') + '">' + (ok ? 'oui' : 'non') + '</td><td>' + (detail || '') + '</td>';
-    t.appendChild(tr);
-  }
+  var lastPhoto = null; // { key, w, h, kb } : réaffiché si on change de langue
+
   var ls = false;
   try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); ls = true; } catch (e) {}
   var c = document.createElement('canvas');
+  var CHECKS = [
+    ['diag.standalone', !!navigator.standalone],
+    ['diag.canvas', !!(c.getContext && c.getContext('2d'))],
+    ['diag.objectUrl', !!(window.URL || window.webkitURL)],
+    ['diag.storage', ls],
+    ['diag.taFrom', !!(window.Uint8ClampedArray && Uint8ClampedArray.from), 'diag.polyfillNote'],
+    ['diag.taForEach', !!(window.Uint8ClampedArray && Uint8ClampedArray.prototype.forEach), 'diag.polyfillNote'],
+    ['diag.promise', typeof Promise !== 'undefined'],
+    ['diag.gum', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), 'diag.gumNote']
+  ];
+
+  function cell(tr, text, cls) {
+    var td = document.createElement('td');
+    td.textContent = text;
+    if (cls) { td.className = cls; }
+    tr.appendChild(td);
+  }
+
+  function renderTable() {
+    while (t.firstChild) { t.removeChild(t.firstChild); }
+    for (var i = 0; i < CHECKS.length; i++) {
+      var tr = document.createElement('tr');
+      cell(tr, T(CHECKS[i][0]));
+      cell(tr, CHECKS[i][1] ? T('diag.yes') : T('diag.no'), CHECKS[i][1] ? 'ok' : 'ko');
+      cell(tr, CHECKS[i][2] ? T(CHECKS[i][2]) : '');
+      t.appendChild(tr);
+    }
+  }
+
+  function renderPhoto() {
+    var out = document.getElementById('photo');
+    while (out.firstChild) { out.removeChild(out.firstChild); }
+    if (!lastPhoto) { return; }
+    var span = document.createElement('span');
+    span.className = lastPhoto.key === 'diag.photoOk' ? 'ok' : 'ko';
+    span.textContent = T(lastPhoto.key);
+    out.appendChild(span);
+    if (lastPhoto.w) {
+      out.appendChild(document.createTextNode(' : ' + lastPhoto.w + ' x ' + lastPhoto.h + ' px, ' + lastPhoto.kb + ' KB'));
+    }
+  }
+
   document.getElementById('host').textContent = location.host + ' (' + location.protocol + ')';
   document.getElementById('ua').textContent = navigator.userAgent;
-  row('Lancé comme une app (écran d\'accueil)', !!navigator.standalone);
-  row('Canvas 2D', !!(c.getContext && c.getContext('2d')));
-  row('URL.createObjectURL', !!(window.URL || window.webkitURL));
-  row('localStorage', ls);
-  row('Uint8ClampedArray.from', !!(window.Uint8ClampedArray && Uint8ClampedArray.from), 'polyfill prévu si non');
-  row('Uint8ClampedArray#forEach', !!(window.Uint8ClampedArray && Uint8ClampedArray.prototype.forEach), 'polyfill prévu si non');
-  row('Promise', typeof Promise !== 'undefined');
-  row('getUserMedia (vidéo live)', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), 'non attendu sur iOS 9');
+
+  if (window.I18N) {
+    I18N.apply();
+    I18N.bindSwitcher();
+    I18N.onChange(function () { renderTable(); renderPhoto(); });
+  }
+  renderTable();
 
   document.getElementById('file').onchange = function () {
-    var out = document.getElementById('photo');
     var f = this.files && this.files[0];
-    if (!f) { out.innerHTML = '<span class="ko">Aucune photo reçue</span>'; return; }
+    if (!f) { lastPhoto = { key: 'diag.noPhoto' }; renderPhoto(); return; }
     var U = window.URL || window.webkitURL;
     var img = new Image();
     img.onload = function () {
-      out.innerHTML = '<span class="ok">OK : photo reçue</span> : ' + img.width + ' × ' + img.height + ' px, ' + Math.round(f.size / 1024) + ' Ko';
+      lastPhoto = { key: 'diag.photoOk', w: img.width, h: img.height, kb: Math.round(f.size / 1024) };
+      renderPhoto();
     };
-    img.onerror = function () { out.innerHTML = '<span class="ko">Photo reçue mais illisible</span>'; };
+    img.onerror = function () { lastPhoto = { key: 'diag.photoBad' }; renderPhoto(); };
     img.src = U.createObjectURL(f);
   };
 })();

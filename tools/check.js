@@ -15,7 +15,7 @@ const acorn = require('acorn');
 const QRCode = require('qrcode');
 
 const ROOT = process.argv[2] || path.join(__dirname, '..');
-const files = ['js/polyfills.js', 'js/jsQR.js', 'js/decoder.js', 'js/app.js'];
+const files = ['js/i18n.js', 'js/polyfills.js', 'js/jsQR.js', 'js/decoder.js', 'js/app.js'];
 let ok = true;
 for (const f of files) {
   try {
@@ -38,7 +38,7 @@ for (const f of ['index.html', 'test.html', 'tests/index.html']) {
 
 // Pas d'emoji ni de symboles graphiques : les iPad 1 et 2 (iOS 5/9) ne les affichent pas tous.
 const SYMBOLS = /[←-⯿✀-➿️＀-￯]|[\u{1F000}-\u{1FFFF}]/u;
-for (const f of ['index.html', 'test.html', 'tests/index.html', 'css/app.css', 'js/app.js', 'js/decoder.js', 'js/polyfills.js']) {
+for (const f of ['index.html', 'test.html', 'tests/index.html', 'css/app.css', 'js/app.js', 'js/decoder.js', 'js/polyfills.js', 'js/i18n.js']) {
   const lines = fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n');
   const bad = lines.map((l, i) => (SYMBOLS.test(l) ? i + 1 : 0)).filter(Boolean);
   if (bad.length) { ok = false; console.log('EMOJI    ', f, 'lignes', bad.join(', ')); }

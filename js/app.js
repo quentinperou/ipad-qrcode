@@ -34,6 +34,12 @@
   };
 
   var lastObjectUrl = null;
+  var lastStatus = null;  // { key, vars, kind } : réaffiché si on change de langue
+  var lastResult = null;  // texte du résultat affiché
+
+  // Traductions (js/i18n.js). Repli sur la clé si le fichier n'est pas chargé.
+  var I18N = global.I18N;
+  function T(key, vars) { return I18N ? I18N.t(key, vars) : key; }
 
   /* ---------- Utilitaires d'affichage ---------- */
 
@@ -44,12 +50,15 @@
     while (el.firstChild) { el.removeChild(el.firstChild); }
   }
 
-  function setStatus(text, kind) {
-    if (!text) {
+  // setStatus('cle.de.traduction', { variables }, 'busy' | 'error' | 'info'), ou setStatus(null) pour masquer.
+  function setStatus(key, vars, kind) {
+    if (!key) {
+      lastStatus = null;
       hide(els.status);
       return;
     }
-    els.statusText.textContent = text;
+    lastStatus = { key: key, vars: vars, kind: kind };
+    els.statusText.textContent = T(key, vars);
     els.status.className = 'status status-' + (kind || 'info');
   }
 
@@ -57,7 +66,11 @@
 
   function formatDate(ts) {
     var d = new Date(ts);
-    return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var day = pad2(d.getDate());
+    var month = pad2(d.getMonth() + 1);
+    var time = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    // Français : jour/mois ; anglais : mois/jour.
+    return (I18N && I18N.lang() === 'en' ? month + '/' + day : day + '/' + month) + ' ' + time;
   }
 
   /* ---------- Interprétation du contenu ---------- */
@@ -77,35 +90,37 @@
   function classify(text) {
     var t = (text || '').replace(/^\s+|\s+$/g, '');
     if (/^https?:\/\/\S+$/i.test(t)) {
-      return { type: 'url', title: 'Lien', href: t, label: 'Ouvrir le lien' };
+      return { type: 'url', title: T('result.link'), href: t, label: T('action.openLink') };
     }
     if (/^www\.\S+\.\S+$/i.test(t)) {
-      return { type: 'url', title: 'Lien', href: 'http://' + t, label: 'Ouvrir le lien' };
+      return { type: 'url', title: T('result.link'), href: 'http://' + t, label: T('action.openLink') };
     }
     if (/^mailto:\S+$/i.test(t)) {
-      return { type: 'mail', title: 'Adresse e-mail', href: t, label: 'Écrire un e-mail' };
+      return { type: 'mail', title: T('result.email'), href: t, label: T('action.writeEmail') };
     }
     if (/^WIFI:/i.test(t)) {
       var w = parseWifi(t);
       var lines = [];
-      if (w.S) { lines.push('Réseau : ' + w.S); }
-      if (w.P) { lines.push('Mot de passe : ' + w.P); }
-      if (w.T) { lines.push('Sécurité : ' + w.T); }
-      lines.push('Pour vous connecter : Réglages > Wi-Fi, puis choisissez ce réseau.');
-      return { type: 'wifi', title: 'Réseau Wi-Fi', extra: lines };
+      if (w.S) { lines.push(T('wifi.network', { v: w.S })); }
+      if (w.P) { lines.push(T('wifi.password', { v: w.P })); }
+      if (w.T) { lines.push(T('wifi.security', { v: w.T })); }
+      lines.push(T('wifi.howto'));
+      return { type: 'wifi', title: T('result.wifi'), extra: lines };
     }
     if (/^tel:/i.test(t)) {
-      return { type: 'tel', title: 'Numéro de téléphone' };
+      return { type: 'tel', title: T('result.phone') };
     }
     if (/^BEGIN:VCARD/i.test(t)) {
-      return { type: 'vcard', title: 'Carte de contact' };
+      return { type: 'vcard', title: T('result.vcard') };
     }
-    return { type: 'text', title: 'Texte' };
+    return { type: 'text', title: T('result.text') };
   }
 
   /* ---------- Résultat ---------- */
 
-  function renderResult(text) {
+  // scroll : faire défiler jusqu'au résultat (nouveau scan), pas lors d'un simple changement de langue.
+  function renderResult(text, scroll) {
+    lastResult = text;
     var info = classify(text);
     els.resultTitle.textContent = info.title;
     els.resultText.textContent = text;
@@ -132,7 +147,9 @@
 
     show(els.result);
     // Fait défiler jusqu'au résultat (utile en mode portrait).
-    try { els.result.scrollIntoView(true); } catch (e) { /* rien */ }
+    if (scroll) {
+      try { els.result.scrollIntoView(true); } catch (e) { /* rien */ }
+    }
   }
 
   /* ---------- Historique (localStorage) ---------- */
@@ -184,8 +201,8 @@
         li.appendChild(txt);
         li.onclick = function () {
           hide(els.preview);
-          setStatus('');
-          renderResult(item.t);
+          setStatus(null);
+          renderResult(item.t, true);
         };
         els.historyList.appendChild(li);
       })(list[i]);
@@ -200,7 +217,8 @@
     if (!file) { return; }
 
     hide(els.result);
-    setStatus('Analyse de la photo…', 'busy');
+    lastResult = null;
+    setStatus('status.reading', null, 'busy');
 
     if (lastObjectUrl) {
       try { URLApi.revokeObjectURL(lastObjectUrl); } catch (e) { /* rien */ }
@@ -212,27 +230,31 @@
       els.preview.src = lastObjectUrl;
       show(els.preview);
       var onProgress = function (n, total) {
-        setStatus(n === 1 ? 'Analyse de la photo…' : 'Analyse de la photo… (essai ' + n + '/' + total + ')', 'busy');
+        if (n === 1) {
+          setStatus('status.reading', null, 'busy');
+        } else {
+          setStatus('status.attempt', { n: n, total: total }, 'busy');
+        }
       };
       global.QRDecoder.decodeImage(img, function (err, result) {
         // Permet de rechoisir la même photo ensuite.
         try { els.file.value = ''; } catch (e) { /* rien */ }
         if (err) {
-          setStatus('Erreur pendant l\'analyse : ' + err.message, 'error');
+          setStatus('status.error', { msg: err.message }, 'error');
           return;
         }
         if (!result) {
-          setStatus('Aucun QR code trouvé. Reprenez la photo plus loin (environ 30 cm), bien éclairée et nette.', 'error');
+          setStatus('status.notFound', null, 'error');
           return;
         }
-        setStatus('');
-        renderResult(result.text);
+        setStatus(null);
+        renderResult(result.text, true);
         addToHistory(result.text);
       }, { onProgress: onProgress });
     };
     img.onerror = function () {
       try { els.file.value = ''; } catch (e) { /* rien */ }
-      setStatus('Impossible de lire cette image.', 'error');
+      setStatus('status.badImage', null, 'error');
     };
     img.src = lastObjectUrl;
   }
@@ -260,11 +282,28 @@
 
   /* ---------- Démarrage ---------- */
 
+  // Changement de langue : on retraduit ce qui est affiché et a été construit en JS.
+  function onLangChange() {
+    renderHistory();
+    if (lastResult !== null && !els.result.classList.contains('hidden')) {
+      renderResult(lastResult, false);
+    }
+    if (lastStatus) {
+      setStatus(lastStatus.key, lastStatus.vars, lastStatus.kind);
+    }
+  }
+
   function init() {
+    if (I18N) {
+      I18N.apply();
+      I18N.bindSwitcher();
+      I18N.onChange(onLangChange);
+    }
+
     els.file.onchange = onFileChange;
 
     els.historyClear.onclick = function () {
-      if (global.confirm('Effacer tout l\'historique ?')) {
+      if (global.confirm(T('history.confirm'))) {
         saveHistory([]);
         renderHistory();
       }

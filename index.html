@@ -20,12 +20,15 @@
 <link rel="apple-touch-icon-precomposed" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAACYCAIAAACXoLd2AAABvElEQVR42u3csQ2CQBSAYUZgBEZhJGorQssIrEHLbIqJjYVEn8cl3H3k7zQE+UJigHdNc7urhJwCkAIpkAIJUiAFUiBBCqRACqRAghRIgRRIkAIpkAIJUiAFUiAFEqSqgzxj65esp6ZfTvkVIEGCBAkSJEiQIEGCBAkSZJ2Qw/o8R4HaKStkOwWPc1jrgMx8YeXv+FIGCRIkSJAgQYIECRIkSJAgQYIECRIkSJAgI5D7N8ctUjd/3Of+UWyfPx02yLfGLf2Ty/BTxp0TJEiQIEGCTPPP7f83Ni4KefyOSI3TWBeFNFYHEiRIkCBBggQJEiRIkCBBggQJEiRIkCDT183pR2LD46sHr4+AFEiBBCmQAimQIAXSDQGQbtGBBAkSJEiQIEGCBAkSJEiQIEGCBAkSJMgSIS0GUchiEJZnsc4OSJAgQYI8EdIyn4VAXjSQIEGCBAkSJEiQIEGCBAkSJEiQIEGCBAnyW8hhTT++ekbhkdhhrQMyvGW+lMNPLo83kCBBggQJEiRIkCBBggQJsmBIGasTSJACKZACKZAgBVIgBRKkQAqkQAokSIEUSIEEKZACKZAgBVIgBVKvHm50nrZZojGPAAAAAElFTkSuQmCC">
 <!-- ICONS:END -->
 <link rel="icon" type="image/png" href="img/icon-76.png">
-<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/app.css?v=3">
 </head>
 <body>
 
 <header class="topbar">
   <h1>Scan QR</h1>
+  <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Langue">
+    <a href="#" class="lang-btn" data-lang="fr">FR</a><a href="#" class="lang-btn" data-lang="en">EN</a>
+  </div>
 </header>
 
 <main class="container">
@@ -36,10 +39,10 @@
     <span class="scan-icon" aria-hidden="true">
       <svg width="40" height="40" viewBox="0 0 24 24"><path fill="#fff" d="M4 4h4V2H2v6h2V4zm16 0v4h2V2h-6v2h4zM4 20v-4H2v6h6v-2H4zm16 0h-4v2h6v-6h-2v4zM7 7h4v4H7V7zm6 0h4v4h-4V7zm-6 6h4v4H7v-4zm6 0h4v4h-4v-4z"/></svg>
     </span>
-    <span class="scan-label">Scanner un QR code</span>
-    <input id="file" type="file" accept="image/*" capture="camera" aria-label="Prendre une photo du QR code">
+    <span class="scan-label" data-i18n="scan.label">Scanner un QR code</span>
+    <input id="file" type="file" accept="image/*" capture="camera" data-i18n-aria="scan.aria" aria-label="Prendre une photo du QR code">
   </div>
-  <p class="tip">Touchez le bouton et prenez le QR code en photo : à environ <b>30 cm</b>, bien éclairé, l'iPad bien immobile.</p>
+  <p class="tip" data-i18n-html="scan.tip">Touchez le bouton et prenez le QR code en photo : à environ <b>30 cm</b>, bien éclairé, l'iPad bien immobile.</p>
 
   <div id="status" class="status hidden" role="status">
     <span class="spinner" aria-hidden="true"></span>
@@ -47,27 +50,25 @@
   </div>
 
   <section id="result" class="card hidden">
-    <h2 id="result-title">Résultat</h2>
+    <h2 id="result-title" data-i18n="result.title">Résultat</h2>
     <div id="result-text" class="result-text"></div>
     <div id="result-extra" class="result-extra"></div>
     <div id="result-actions" class="result-actions"></div>
   </section>
 
-  <img id="preview" class="preview hidden" alt="Dernière photo">
+  <img id="preview" class="preview hidden" data-i18n-alt="preview.alt" alt="Dernière photo">
 
   <section id="history" class="card hidden">
-    <h2>Historique</h2>
+    <h2 data-i18n="history.title">Historique</h2>
     <ul id="history-list" class="history-list"></ul>
-    <button id="history-clear" class="btn btn-link" type="button">Effacer l'historique</button>
+    <button id="history-clear" class="btn btn-link" type="button" data-i18n="history.clear">Effacer l'historique</button>
   </section>
 
-  <button id="install-btn" class="btn btn-secondary hidden" type="button">
-    + Ajouter à l'écran d'accueil
-  </button>
+  <button id="install-btn" class="btn btn-secondary hidden" type="button" data-i18n="install.button">+ Ajouter à l'écran d'accueil</button>
 
   <nav class="footer-links">
-    <a href="test.html">Diagnostic de l'iPad</a>
-    <a href="tests/">Autotest du décodeur</a>
+    <a href="test.html" data-i18n="nav.diag">Diagnostic de l'iPad</a>
+    <a href="tests/" data-i18n="nav.autotest">Autotest du décodeur</a>
   </nav>
 
 </main>
@@ -78,25 +79,26 @@
     <svg width="60" height="60" viewBox="0 0 60 60"><path fill="#fff" d="M30 2 L52 30 H38 V58 H22 V30 H8 Z"/></svg>
   </div>
   <div class="install-box">
-    <h2>Installer Scan QR</h2>
+    <h2 data-i18n="install.title">Installer Scan QR</h2>
     <ol>
       <li>
-        Touchez l'icône <b>Partager</b>
+        <span data-i18n-html="install.step1">Touchez l'icône <b>Partager</b></span>
         <svg class="share-icon" width="22" height="26" viewBox="0 0 22 26"><path fill="none" stroke="#007aff" stroke-width="1.8" d="M7 9H3v15h16V9h-4M11 16V2M6.5 6.5 11 2l4.5 4.5"/></svg>
-        <span class="where-ipad">en haut à droite de Safari.</span>
-        <span class="where-iphone">en bas de l'écran.</span>
+        <span class="where-ipad" data-i18n="install.whereIpad">en haut à droite de Safari.</span>
+        <span class="where-iphone" data-i18n="install.whereIphone">en bas de l'écran.</span>
       </li>
-      <li>Choisissez <b>« Sur l'écran d'accueil »</b>. Si vous ne le voyez pas, faites défiler la rangée d'icônes.</li>
-      <li>Touchez <b>Ajouter</b>. L'icône <b>Scan QR</b> apparaît sur l'écran d'accueil et s'ouvre comme une app.</li>
+      <li data-i18n-html="install.step2">Choisissez <b>« Sur l'écran d'accueil »</b>. Si vous ne le voyez pas, faites défiler la rangée d'icônes.</li>
+      <li data-i18n-html="install.step3">Touchez <b>Ajouter</b>. L'icône <b>Scan QR</b> apparaît sur l'écran d'accueil et s'ouvre comme une app.</li>
     </ol>
-    <p class="where-other">Ouvrez cette page dans <b>Safari</b> sur l'iPad pour pouvoir l'installer.</p>
-    <button id="install-close" class="btn btn-primary" type="button">J'ai compris</button>
+    <p class="where-other" data-i18n-html="install.other">Ouvrez cette page dans <b>Safari</b> sur l'iPad pour pouvoir l'installer.</p>
+    <button id="install-close" class="btn btn-primary" type="button" data-i18n="install.close">J'ai compris</button>
   </div>
 </div>
 
+<script src="js/i18n.js?v=1"></script>
 <script src="js/polyfills.js?v=1"></script>
 <script src="js/jsQR.js?v=1"></script>
 <script src="js/decoder.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

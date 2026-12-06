@@ -25,6 +25,11 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   `tools/check.js` échoue s'il trouve un emoji dans les fichiers du site. Affichage confirmé OK sur les iPad (2026-12-06).
 - L'utilisateur a aussi un **iPad 1** (iOS 5.1.1 max). Il n'a **pas de caméra**, et iOS 5 ne permet pas l'envoi de fichiers dans Safari :
   le scan y est impossible. Le site doit juste s'y afficher correctement.
+- **Site bilingue FR / EN (2026-12-06)** : `js/i18n.js` contient tous les textes des 3 pages (app, test.html, tests/).
+  Langue = choix mémorisé (`localStorage` `scanqr.lang`), sinon celle du navigateur (fr-* donne FR, tout le reste EN).
+  Sélecteur FR | EN dans le bandeau de l'app, et en haut de test.html et tests/. Le changement est immédiat, sauf sur l'autotest qui se recharge.
+  Dans le HTML : `data-i18n`, `data-i18n-html`, `data-i18n-alt`, `data-i18n-aria`. En JS : `I18N.t('cle', {var})`.
+  **Le dépôt (README, mémoire, commentaires, commits) reste en français.**
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).

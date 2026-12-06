@@ -24,6 +24,32 @@ html, body {
 /* En mode app, laisser la place à la barre d'état d'iOS. */
 .standalone .topbar { padding-top: 30px; }
 .topbar h1 { margin: 0; font-size: 22px; font-weight: 600; }
+.topbar { position: relative; }
+
+/* Sélecteur de langue FR | EN, à droite du bandeau. */
+.lang-switch {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+}
+.lang-btn {
+  display: inline-block;
+  min-width: 40px;
+  padding: 6px 8px;
+  margin-left: 4px;
+  border: 1px solid #636366;
+  border-radius: 8px;
+  color: #c7c7cc;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.lang-on {
+  background: #fff;
+  border-color: #fff;
+  color: #1c1c1e;
+}
 
 .container {
   max-width: 640px;

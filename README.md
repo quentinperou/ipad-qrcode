@@ -20,6 +20,8 @@ Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sou
   Le raccourci s'ouvre ensuite en plein écran, comme une app.
 - Résultats reconnus : lien (bouton « Ouvrir »), e-mail, réseau Wi-Fi (affiche le nom et le mot de passe), texte.
 - Historique des 30 derniers scans, stocké sur l'appareil (`localStorage`).
+- **Français / anglais** : la langue suit celle du navigateur. Le sélecteur FR | EN du bandeau permet de la changer,
+  et le choix est mémorisé. Tous les textes sont dans `js/i18n.js`.
 
 ## Technique
 
@@ -33,7 +35,7 @@ Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sou
 index.html          l'application
 test.html           diagnostic de l'appareil (certificat HTTPS, fonctions disponibles, caméra)
 tests/index.html    autotest du décodeur sur des images de test (à ouvrir aussi sur l'iPad)
-js/                 polyfills.js, jsQR.js, decoder.js, app.js
+js/                 i18n.js, polyfills.js, jsQR.js, decoder.js, app.js
 css/app.css
 img/                icônes d'écran d'accueil
 tools/              outils de dev : vérifications et génération des icônes

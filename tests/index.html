@@ -15,6 +15,9 @@
   .fail { color: #c62828; font-weight: bold; }
   #summary { font-size: 20px; font-weight: bold; margin: 12px 0; }
   a { color: #007aff; }
+  .langs { float: right; }
+  .lang-btn { display: inline-block; margin-left: 4px; padding: 6px 10px; border: 1px solid #c7c7cc; border-radius: 8px; background: #fff; color: #636366; font-weight: bold; text-decoration: none; }
+  .lang-on { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
 </style>
 <script>
   // ?ancien=1 : supprime les méthodes de typed arrays absentes de Safari 9,
@@ -32,19 +35,21 @@
     window.__simulatedOld = (typeof Uint8ClampedArray.from === 'undefined');
   })();
 </script>
+<script src="../js/i18n.js"></script>
 <script src="../js/polyfills.js"></script>
 <script src="../js/jsQR.js"></script>
 <script src="../js/decoder.js"></script>
 </head>
 <body>
-<h1>Autotest du décodeur</h1>
+<span class="langs"><a href="#" class="lang-btn" data-lang="fr">FR</a><a href="#" class="lang-btn" data-lang="en">EN</a></span>
+<h1 data-i18n="auto.title">Autotest du décodeur</h1>
 <p id="mode"></p>
-<div id="summary">Test en cours…</div>
+<div id="summary" data-i18n="auto.running">Test en cours…</div>
 <table>
-  <thead><tr><th>Image</th><th>Cas</th><th>Résultat</th><th>Temps</th></tr></thead>
+  <thead><tr><th data-i18n="auto.colImage">Image</th><th data-i18n="auto.colCase">Cas</th><th data-i18n="auto.colResult">Résultat</th><th data-i18n="auto.colTime">Temps</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
-<p><a href="?ancien=1">Simuler Safari 9 (navigateur récent)</a> · <a href="?">Mode normal</a> · <a href="../test.html">Diagnostic</a> · <a href="../">Retour à l'app</a></p>
+<p><a href="?ancien=1" data-i18n="auto.simulate">Simuler Safari 9 (navigateur récent)</a> · <a href="?" data-i18n="auto.normal">Mode normal</a> · <a href="../test.html" data-i18n="nav.diag">Diagnostic de l'iPad</a> · <a href="../" data-i18n="nav.scanner">Retour au scanner</a></p>
 <script>
 (function () {
   var CASES = [
@@ -57,10 +62,17 @@
     { name: 'sans-qr', text: null }
   ];
 
+  var T = function (key, vars) { return window.I18N ? I18N.t(key, vars) : key; };
+  if (window.I18N) {
+    I18N.apply();
+    I18N.bindSwitcher();
+    // Les résultats sont calculés une fois : on recharge la page pour tout réafficher dans la nouvelle langue.
+    I18N.onChange(function () { location.reload(); });
+  }
+
   var rows = document.getElementById('rows');
   document.getElementById('mode').textContent =
-    (window.__simulatedOld ? 'Mode : Safari 9 simulé (méthodes modernes supprimées). ' : 'Mode : navigateur tel quel. ') +
-    'Navigateur : ' + navigator.userAgent;
+    (window.__simulatedOld ? T('auto.modeOld') : T('auto.modeNormal')) + T('auto.browser', { ua: navigator.userAgent });
 
   var passed = 0;
   var failed = 0;
@@ -76,7 +88,7 @@
     tdName.textContent = c.name;
     var tdRes = document.createElement('td');
     tdRes.className = ok ? 'pass' : 'fail';
-    tdRes.textContent = (ok ? 'OK ' : 'ÉCHEC ') + detail;
+    tdRes.textContent = (ok ? T('auto.ok') : T('auto.fail')) + ' ' + detail;
     var tdMs = document.createElement('td');
     tdMs.textContent = ms + ' ms';
     tr.appendChild(tdImg);
@@ -90,8 +102,8 @@
     if (i >= CASES.length) {
       var s = document.getElementById('summary');
       s.className = failed ? 'fail' : 'pass';
-      s.textContent = (failed ? failed + ' échec(s), ' : 'Tout est OK : ') + passed + '/' + CASES.length +
-        ' réussis, ' + totalMs + ' ms au total';
+      s.textContent = T(failed ? 'auto.summaryFail' : 'auto.summaryOk',
+        { failed: failed, passed: passed, total: CASES.length, ms: totalMs });
       window.__testResult = { passed: passed, failed: failed, totalMs: totalMs };
       return;
     }
@@ -106,13 +118,13 @@
         var detail;
         if (err) {
           ok = false;
-          detail = 'erreur : ' + err.message;
+          detail = T('auto.error', { msg: err.message });
         } else if (c.text === null) {
           ok = !res;
-          detail = res ? 'QR inattendu : ' + res.text : 'aucun QR (attendu)';
+          detail = res ? T('auto.unexpected', { text: res.text }) : T('auto.noneExpected');
         } else {
           ok = !!res && res.text === c.text;
-          detail = res ? res.text + ' (essai ' + res.pass + ', ' + res.size + ')' : 'non trouvé';
+          detail = res ? T('auto.detail', { text: res.text, pass: res.pass, size: res.size }) : T('auto.notFound');
         }
         if (ok) { passed++; } else { failed++; }
         addRow(c, ok, detail, ms);
@@ -121,7 +133,7 @@
     };
     img.onerror = function () {
       failed++;
-      addRow(c, false, 'image introuvable', 0);
+      addRow(c, false, T('auto.missingImage'), 0);
       runCase(i + 1);
     };
     img.src = 'fixtures/' + c.name + '.png';
