@@ -22,7 +22,7 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   **Confirmé par l'utilisateur sur l'iPad (2026-12-06) : l'icône s'affiche.** Ne pas revenir aux icônes en fichiers.
 - **Pas d'emoji ni de symboles graphiques** (✅ 🩺 📷 ✔ ＋ ⚠…) dans le site : ils s'affichent mal sur les iPad 1 et 2
   (demande de l'utilisateur, 2026-12-06). Utiliser du texte simple, ou du SVG inline pour une icône.
-  `tools/check.js` échoue s'il trouve un emoji dans les fichiers du site.
+  `tools/check.js` échoue s'il trouve un emoji dans les fichiers du site. Affichage confirmé OK sur les iPad (2026-12-06).
 - L'utilisateur a aussi un **iPad 1** (iOS 5.1.1 max). Il n'a **pas de caméra**, et iOS 5 ne permet pas l'envoi de fichiers dans Safari :
   le scan y est impossible. Le site doit juste s'y afficher correctement.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
