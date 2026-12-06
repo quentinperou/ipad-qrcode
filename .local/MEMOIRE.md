@@ -36,12 +36,12 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   L'hypothèse de l'audit (« Let's Encrypt refusé par iOS 9 ») était donc **fausse en pratique**.
   Vercel est abandonné : `vercel.json` et `.vercelignore` ont été supprimés du dépôt.
   Sur Pages, tout le dépôt est servi (`.nojekyll`), y compris `.local/` et `tools/`. C'est accepté, le dépôt est public de toute façon.
-- **Ne pas utiliser le compte Vercel connecté à Claude** (`compte pro`) pour ce projet : l'utilisateur
-  a précisé que ce n'est pas le bon compte. Le projet `ipad-qrcode` créé dessus par erreur
-  (<id projet>, https://ipad-qrcode.vercel.app) doit être supprimé. Le connecteur ne peut pas le faire :
-  l'utilisateur doit confirmer dans le tableau de bord Vercel (Settings > General > Delete Project). Suppression demandée le 2026-12-06.
-  **Projet mis en pause le 2026-12-06** (`pause_project`, à la demande de l'utilisateur) : ipad-qrcode.vercel.app répond
-  503 DEPLOYMENT_PAUSED, plus aucun fichier n'est servi. Réversible avec `unpause_project`. La suppression définitive reste à faire par l'utilisateur.
+- **Ne pas utiliser le compte Vercel connecté à Claude** pour ce projet : l'utilisateur a précisé que ce n'est pas le bon compte.
+  Un projet Vercel `ipad-qrcode` y avait été créé par erreur ; il est **en pause** depuis le 2026-12-06 et ne sert plus rien.
+  Sa suppression définitive reste à faire par l'utilisateur dans le tableau de bord Vercel.
+- **Dépôt public : aucune donnée personnelle ni identifiant de compte** (nom de compte, ids d'équipe/projet, e-mail,
+  infos de l'appareil). Ces informations restent hors du dépôt, dans la mémoire privée de Claude.
+  L'historique a été réécrit le 2026-12-06 pour en retirer les identifiants Vercel.
 
 ## Statut
 - [x] Audit
