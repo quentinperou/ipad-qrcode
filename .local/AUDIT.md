@@ -32,6 +32,10 @@ Date : 2026-12-06
 
 ## 3. Hébergement HTTPS : point critique, vérifié le 2026-12-06
 
+> **Résultat sur l'appareil (2026-12-06) : GitHub Pages fonctionne sur l'iPad.** L'hypothèse ci-dessous
+> (« Let's Encrypt refusé par iOS 9 ») était fausse, du moins pour `*.github.io`. Décision : on héberge sur GitHub Pages
+> et on abandonne Vercel. L'analyse d'origine est conservée ci-dessous pour mémoire.
+
 Le trust store de 2015 bloque les certificats récents. Chaînes relevées avec `openssl s_client` :
 
 | Hébergeur | Chaîne | Racine reconnue par iOS 9 ? | TLS 1.2 et chiffrement acceptés par iOS 9 |

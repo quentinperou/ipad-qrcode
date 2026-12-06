@@ -28,7 +28,7 @@ tests/index.html    autotest du décodeur sur des images de test (à ouvrir auss
 js/                 polyfills.js, jsQR.js, decoder.js, app.js
 css/app.css
 img/                icônes d'écran d'accueil
-tools/              outils de dev (non déployés) : vérifications et génération des icônes
+tools/              outils de dev : vérifications et génération des icônes
 .local/             mémoire du projet (audit, décisions)
 ```
 
@@ -53,10 +53,8 @@ npm run check
 
 ## Hébergement
 
-L'iPad 2 a un magasin de certificats de 2015 : il **ne reconnaît pas Let's Encrypt** (ISRG Root X1).
+**GitHub Pages**, depuis la branche `main` (racine du dépôt), redéployé automatiquement à chaque push :
+https://quentinperou.github.io/ipad-qrcode/
 
-- ✅ **Vercel, sur l'adresse `*.vercel.app`** : son certificat remonte jusqu'à GlobalSign Root CA, une racine ancienne que l'iPad connaît.
-- ✅ Netlify, sur l'adresse `*.netlify.app` (DigiCert Global Root G2), en solution de repli.
-- ❌ GitHub Pages (`*.github.io`), un domaine personnalisé, ou `vercel.com` lui-même : ils utilisent Let's Encrypt.
-
-À valider sur l'iPad : ouvrir `test.html` sur l'URL déployée.
+Testé le 2026-12-06 sur l'iPad 2 (iOS 9.3.5) : le site fonctionne en HTTPS sur `*.github.io`.
+Le fichier `.nojekyll` fait servir les fichiers tels quels, sans passer par Jekyll.
