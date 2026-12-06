@@ -30,6 +30,16 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
 - [x] Audit
 - [x] Développement : app, page de diagnostic `test.html`, autotest `tests/`, outils `tools/`
 - [x] Vérifié localement : ES5 OK, 7/7 fixtures en Safari 9 simulé, UI testée dans le navigateur
-- [ ] **Publication** : l'utilisateur a dit « pas encore » (repo public envisagé, GitHub : compte quentinperou).
-      L'utilisateur veut tester GitHub Pages aussi : déployer sur les deux et comparer avec `test.html`.
-- [ ] Tests sur l'iPad : `test.html` (certificat), `tests/` (vitesse réelle de l'A5), scan réel, mode app
+- [x] **Publié le 2026-12-06** :
+  - Dépôt public : https://github.com/quentinperou/ipad-qrcode (branche `main`)
+  - Vercel : **https://ipad-qrcode.vercel.app**, chaîne GTS → GlobalSign Root CA, OK en théorie pour iOS 9.
+    Projet `ipad-qrcode` (<id projet>), équipe <id équipe>.
+    ⚠️ **Vercel n'est PAS relié au dépôt** : le compte Vercel est lié à un autre compte GitHub (`repo_no_access`).
+    Un push ne redéploie donc pas Vercel : il faut relancer `create_deployment` avec gitSource
+    {github, org: quentinperou, repo: ipad-qrcode, ref: main} et target production,
+    ou installer l'app GitHub de Vercel sur quentinperou.
+    Les URL de déploiement de l'équipe (`*-<équipe>.vercel.app`) sont protégées
+    (redirection 302 vers une connexion). Seul le domaine de production `ipad-qrcode.vercel.app` est public.
+  - GitHub Pages : https://quentinperou.github.io/ipad-qrcode/ (Let's Encrypt / ISRG X1 : alerte attendue sur iOS 9).
+    Redéployé automatiquement à chaque push.
+- [ ] Tests sur l'iPad : `test.html` sur les deux adresses (certificat), `tests/` (vitesse réelle de l'A5), scan réel, mode app
