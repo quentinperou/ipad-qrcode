@@ -46,7 +46,9 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   Sa suppression définitive reste à faire par l'utilisateur dans le tableau de bord Vercel.
 - **Dépôt public : aucune donnée personnelle ni identifiant de compte** (nom de compte, ids d'équipe/projet, e-mail,
   infos de l'appareil). Ces informations restent hors du dépôt, dans la mémoire privée de Claude.
-  L'historique a été réécrit le 2026-12-06 pour en retirer les identifiants Vercel.
+  L'historique a été réécrit le 2026-12-06 pour en retirer les identifiants Vercel, puis le dépôt GitHub a été
+  **supprimé et recréé** sous le même nom pour effacer les anciens commits et l'historique des déploiements.
+  Pages a été réactivé à la même adresse. Le token `gh` a maintenant le droit `delete_repo`.
 
 ## Statut
 - [x] Audit
