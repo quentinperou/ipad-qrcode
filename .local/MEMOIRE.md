@@ -35,6 +35,8 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   a précisé que ce n'est pas le bon compte. Le projet `ipad-qrcode` créé dessus par erreur
   (<id projet>, https://ipad-qrcode.vercel.app) doit être supprimé. Le connecteur ne peut pas le faire :
   l'utilisateur doit confirmer dans le tableau de bord Vercel (Settings > General > Delete Project). Suppression demandée le 2026-12-06.
+  **Projet mis en pause le 2026-12-06** (`pause_project`, à la demande de l'utilisateur) : ipad-qrcode.vercel.app répond
+  503 DEPLOYMENT_PAUSED, plus aucun fichier n'est servi. Réversible avec `unpause_project`. La suppression définitive reste à faire par l'utilisateur.
 
 ## Statut
 - [x] Audit
