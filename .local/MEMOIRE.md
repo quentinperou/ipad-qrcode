@@ -45,6 +45,7 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   `js/offline.js` : sur `updateready`, appelle `swapCache` puis recharge, sauf si un scan est en cours ou un résultat affiché.
   Limites : il faut une première visite en ligne ; après une mise à jour, l'ancienne version s'affiche encore une fois.
   GitHub Pages met en cache 10 min (max-age=600), donc une mise à jour peut mettre jusqu'à 10 min à être vue.
+  **Confirmé sur l'iPad (2026-12-07) : l'app fonctionne hors connexion.** Pages sert bien le manifeste en `text/cache-manifest`.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).
