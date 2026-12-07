@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" manifest="../offline.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +36,7 @@
     window.__simulatedOld = (typeof Uint8ClampedArray.from === 'undefined');
   })();
 </script>
+<script src="../js/offline.js"></script>
 <script src="../js/standalone.js"></script>
 <script src="../js/i18n.js"></script>
 <script src="../js/polyfills.js"></script>

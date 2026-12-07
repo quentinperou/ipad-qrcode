@@ -1,0 +1,31 @@
+CACHE MANIFEST
+# Fichier genere par tools/make-manifest.js, ne pas modifier a la main.
+# version 94a213cc6514
+
+CACHE:
+./
+index.html
+test.html
+tests/
+tests/index.html
+tests/?ancien=1
+img/icon-76.png
+css/app.css
+js/offline.js
+js/standalone.js
+js/i18n.js
+js/polyfills.js
+js/jsQR.js
+js/decoder.js
+js/app.js
+tests/fixtures/inverse.png
+tests/fixtures/photo-difficile.png
+tests/fixtures/photo-petit-qr.png
+tests/fixtures/sans-qr.png
+tests/fixtures/texte-accents.png
+tests/fixtures/url.png
+tests/fixtures/wifi.png
+
+# Tout le reste (liens externes, GitHub...) passe par le reseau.
+NETWORK:
+*

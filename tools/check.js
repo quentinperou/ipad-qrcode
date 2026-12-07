@@ -15,7 +15,7 @@ const acorn = require('acorn');
 const QRCode = require('qrcode');
 
 const ROOT = process.argv[2] || path.join(__dirname, '..');
-const files = ['js/standalone.js', 'js/i18n.js', 'js/polyfills.js', 'js/jsQR.js', 'js/decoder.js', 'js/app.js'];
+const files = ['js/offline.js', 'js/standalone.js', 'js/i18n.js', 'js/polyfills.js', 'js/jsQR.js', 'js/decoder.js', 'js/app.js'];
 let ok = true;
 for (const f of files) {
   try {
@@ -38,7 +38,7 @@ for (const f of ['index.html', 'test.html', 'tests/index.html']) {
 
 // Pas d'emoji ni de symboles graphiques : les iPad 1 et 2 (iOS 5/9) ne les affichent pas tous.
 const SYMBOLS = /[←-⯿✀-➿️＀-￯]|[\u{1F000}-\u{1FFFF}]/u;
-for (const f of ['index.html', 'test.html', 'tests/index.html', 'css/app.css', 'js/app.js', 'js/decoder.js', 'js/polyfills.js', 'js/i18n.js', 'js/standalone.js']) {
+for (const f of ['index.html', 'test.html', 'tests/index.html', 'css/app.css', 'js/app.js', 'js/decoder.js', 'js/polyfills.js', 'js/i18n.js', 'js/standalone.js', 'js/offline.js']) {
   const lines = fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n');
   const bad = lines.map((l, i) => (SYMBOLS.test(l) ? i + 1 : 0)).filter(Boolean);
   if (bad.length) { ok = false; console.log('EMOJI    ', f, 'lignes', bad.join(', ')); }
@@ -167,5 +167,19 @@ for (const withPoly of [false, true]) {
 }
 
 }
+// ---------- Mode hors connexion : offline.appcache doit être à jour ----------
+// (sinon l'iPad ne voit pas la mise à jour, ou une entrée manquante fait échouer tout le cache)
+{
+  const { build, MANIFEST } = require('./make-manifest.js');
+  let expected = null;
+  try { expected = build(); } catch (e) { ok = false; console.log('MANIFESTE ERREUR', e.message); }
+  if (expected !== null) {
+    const p = path.join(ROOT, MANIFEST);
+    const current = fs.existsSync(p) ? fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (current === expected) console.log('MANIFESTE à jour', expected.match(/# version (\w+)/)[1]);
+    else { ok = false; console.log('MANIFESTE PAS À JOUR : lancer  node tools/make-manifest.js'); }
+  }
+}
+
 console.log(ok ? '\nTOUT EST OK' : '\nDES ÉCHECS');
 process.exit(ok ? 0 : 1);

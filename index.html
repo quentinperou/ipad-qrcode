@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" manifest="offline.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon-precomposed" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAACYCAIAAACXoLd2AAABvElEQVR42u3csQ2CQBSAYUZgBEZhJGorQssIrEHLbIqJjYVEn8cl3H3k7zQE+UJigHdNc7urhJwCkAIpkAIJUiAFUiBBCqRACqRAghRIgRRIkAIpkAIJUiAFUiAFEqSqgzxj65esp6ZfTvkVIEGCBAkSJEiQIEGCBAkSZJ2Qw/o8R4HaKStkOwWPc1jrgMx8YeXv+FIGCRIkSJAgQYIECRIkSJAgQYIECRIkSJAgI5D7N8ctUjd/3Of+UWyfPx02yLfGLf2Ty/BTxp0TJEiQIEGCTPPP7f83Ni4KefyOSI3TWBeFNFYHEiRIkCBBggQJEiRIkCBBggQJEiRIkCDT183pR2LD46sHr4+AFEiBBCmQAimQIAXSDQGQbtGBBAkSJEiQIEGCBAkSJEiQIEGCBAkSJMgSIS0GUchiEJZnsc4OSJAgQYI8EdIyn4VAXjSQIEGCBAkSJEiQIEGCBAkSJEiQIEGCBAnyW8hhTT++ekbhkdhhrQMyvGW+lMNPLo83kCBBggQJEiRIkCBBggQJsmBIGasTSJACKZACKZAgBVIgBRKkQAqkQAokSIEUSIEEKZACKZAgBVIgBVKvHm50nrZZojGPAAAAAElFTkSuQmCC">
 <!-- ICONS:END -->
 <link rel="icon" type="image/png" href="img/icon-76.png">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
@@ -97,11 +97,12 @@
   </div>
 </div>
 
-<script src="js/standalone.js?v=1"></script>
-<script src="js/i18n.js?v=2"></script>
-<script src="js/polyfills.js?v=1"></script>
-<script src="js/jsQR.js?v=1"></script>
-<script src="js/decoder.js?v=1"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/offline.js"></script>
+<script src="js/standalone.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/polyfills.js"></script>
+<script src="js/jsQR.js"></script>
+<script src="js/decoder.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
