@@ -36,6 +36,15 @@ Fichier tenu par Claude : décisions et faits à relire en début de session.
   `js/standalone.js`, inclus dans les 3 pages, intercepte en mode app les clics sur les liens internes et navigue via `location.href`.
   Ne touche pas aux liens `target="_blank"` (« Ouvrir le lien » d'un QR doit ouvrir Safari), externes, `mailto:`, `#`.
   test.html et tests/ ont aussi `apple-mobile-web-app-capable`. À confirmer sur l'iPad.
+- **Tag `v1.0`** (2026-12-07) : la version en ligne juste avant le mode hors connexion, à la demande de l'utilisateur.
+- **Hors connexion via AppCache** (2026-12-07, v1.1) : `offline.appcache`, généré par `node tools/make-manifest.js`.
+  Il liste les 3 pages (avec les URL de navigation `./`, `tests/`, `tests/?ancien=1`…), leurs ressources lues dans
+  les balises, et les images de l'autotest. La ligne `# version` est une empreinte des fichiers.
+  **Régénérer après chaque modification du site** ; `tools/check.js` échoue si le manifeste n'est pas à jour.
+  Les `?v=N` ont été retirés des URL : l'AppCache compare les URL exactes, et ils créaient des doublons.
+  `js/offline.js` : sur `updateready`, appelle `swapCache` puis recharge, sauf si un scan est en cours ou un résultat affiché.
+  Limites : il faut une première visite en ligne ; après une mise à jour, l'ancienne version s'affiche encore une fois.
+  GitHub Pages met en cache 10 min (max-age=600), donc une mise à jour peut mettre jusqu'à 10 min à être vue.
 - **ES5 pur, sans build**. jsQR 1.4.0 + `js/polyfills.js` (typed arrays). Le polyfill est **indispensable** :
   sans lui, jsQR plante (`Uint8ClampedArray.from is not a function`), vérifié par `tools/check.js`.
 - **Bug jsQR 1.4.0** : `inversionAttempts: "onlyInvert"` plante (l'image inversée n'est jamais calculée).

@@ -22,6 +22,9 @@ Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sou
 - Historique des 30 derniers scans, stocké sur l'appareil (`localStorage`).
 - **Français / anglais** : la langue suit celle du navigateur. Le sélecteur FR | EN du bandeau permet de la changer,
   et le choix est mémorisé. Tous les textes sont dans `js/i18n.js`.
+- **Hors connexion** (depuis la v1.1) : il faut ouvrir le site une fois avec Internet. Ensuite, le scan, l'historique et
+  l'autotest marchent sans réseau. Le site utilise l'**AppCache** (`offline.appcache`), seule technique hors ligne
+  d'iOS 5 et iOS 9. Les navigateurs récents l'ignorent et utilisent le site en ligne.
 
 ## Technique
 
@@ -35,7 +38,8 @@ Petit site statique qui lit les QR codes avec l'appareil photo d'un **iPad 2 sou
 index.html          l'application
 test.html           diagnostic de l'appareil (certificat HTTPS, fonctions disponibles, caméra)
 tests/index.html    autotest du décodeur sur des images de test (à ouvrir aussi sur l'iPad)
-js/                 standalone.js, i18n.js, polyfills.js, jsQR.js, decoder.js, app.js
+js/                 offline.js, standalone.js, i18n.js, polyfills.js, jsQR.js, decoder.js, app.js
+offline.appcache    liste des fichiers gardés hors connexion (généré, ne pas éditer)
 css/app.css
 img/                icônes d'écran d'accueil
 tools/              outils de dev : vérifications et génération des icônes
@@ -53,12 +57,19 @@ python -m http.server 8765
 Puis ouvrez http://localhost:8765/. L'autotest est sur `/tests/`, et `/tests/?ancien=1` simule Safari 9
 dans un navigateur récent.
 
-Vérifications (syntaxe ES5, décodage avec Safari 9 simulé, contrôle du polyfill) :
+Vérifications (syntaxe ES5, décodage avec Safari 9 simulé, contrôle du polyfill, manifeste à jour) :
 
 ```
 cd tools
 npm install
 npm run check
+```
+
+**Après toute modification du site**, régénérez le manifeste hors connexion, sinon les iPad ne verront pas
+la nouvelle version :
+
+```
+node tools/make-manifest.js
 ```
 
 ## Hébergement
